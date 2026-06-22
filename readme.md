@@ -39,48 +39,38 @@ supervised_implementasion/
 └── README.md              # Dokumentasi proyek
 ```
 
-## Alur Kerja (Pipeline)
+## 🔄 Alur Kerja (*Pipeline*)
 
-1. **Data Processing (`01`)**: Melakukan pembersihan data (*handling missing values* & duplikat), pemisahan *train-test split* (80:20), dan transformasi label (Label Encoding).
-2. **Feature Engineering (`02`)**: Melakukan standarisasi fitur menggunakan `StandardScaler` dan mengatasi ketidakseimbangan kelas (*imbalanced data*) menggunakan pendekatan *Hybrid Resampling* (`SMOTETomek` untuk Ecoli & Glass, `SMOTEENN` untuk Thyroid).
-3. **Model Training (`03`)**: Melatih kesembilan model secara otomatis dan mengekspor objek model ke dalam format `.pkl` (Joblib).
-4. **Model Evaluation (`04`)**: Menguji model pada *test set* menggunakan metrik performa (*Accuracy, Precision, Recall, F1-Score* dengan konfigurasi *weighted average*).
-5. **Analysis & Conclusion (`05`)**: Memvisualisasikan hasil perbandingan akurasi antarmodel dan membuat *Confusion Matrix* untuk mengevaluasi model terbaik (MVP) di masing-masing dataset.
+Proyek ini dieksekusi secara terstruktur melalui 5 tahap utama yang direpresentasikan dalam serangkaian *Jupyter Notebooks*:
 
-## Instalasi & Cara Penggunaan
+1. **Data Processing (`dataprocessing.ipynb`)**: 
+   Melakukan pembersihan data (*handling missing values* & duplikat), pemisahan *train-test split* (80:20) menggunakan *Stratified Split*, dan transformasi label (*Label Encoding*).
+2. **Feature Engineering (`featureengineering.ipynb`)**: 
+   Melakukan standarisasi fitur menggunakan `StandardScaler` dan mengatasi ketidakseimbangan kelas (*imbalanced data*) menggunakan pendekatan *Hybrid Resampling*:
+   - **SMOTETomek** untuk Ecoli & Glass (membersihkan area *overlap* antar kelas).
+   - **SMOTEENN** untuk Thyroid (membersihkan *noise* dan *outliers* pada kelas minoritas).
+3. **Model Training (`trainingmodel.ipynb`)**: 
+   Melatih kesembilan model (3 algoritma × 3 dataset) secara otomatis dan mengekspor objek model ke dalam format `.pkl` menggunakan *library* Joblib.
+4. **Model Evaluation (`modelevaluation.ipynb`)**: 
+   Menguji model pada *test set* yang murni (belum di-*resampling*) menggunakan metrik performa (*Accuracy, Precision, Recall, F1-Score*) dengan konfigurasi **Macro Average**. Penggunaan *Macro Average* sangat krusial untuk mengukur performa model secara adil pada setiap kelas, terutama untuk mendeteksi kelas minoritas yang langka.
+5. **Analysis & Conclusion (`kesimpulananalysis.ipynb`)**: 
+   Memvisualisasikan hasil perbandingan performa antar-model menggunakan *Macro F1-Score* dan membuat *Confusion Matrix* untuk mengevaluasi secara detail kesalahan klasifikasi pada Model Terbaik (MVP) di masing-masing dataset.
 
-Untuk menjalankan proyek ini di mesin lokal, silakan ikuti langkah-langkah berikut:
+---
 
-**1. Clone repositori ini:**
+## 🛠️ Instalasi & Cara Penggunaan
 
-```bash
-git clone [https://github.com/hey-harton/ml-classification-project.git](https://github.com/hey-harton/ml-classification-project.git)
-cd ml-classification-project
+Proyek ini dirancang untuk dijalankan secara optimal menggunakan **Google Colab** dengan integrasi **Google Drive** untuk penyimpanan data dan model yang persisten.
 
-```
-
-**2. Buat dan aktifkan *Virtual Environment* (Direkomendasikan):**
-
-* **Windows:**
-```bash
-python -m venv venv
-.\venv\Scripts\activate
-```
-
-
-* **Linux / macOS:**
-```bash
-python3 -m venv venv
-source venv/bin/activate
-```
-
-
-
-**3. Instal *dependencies*:**
-
-```bash
-pip install -r requirements.txt
-```
-
-**4. Jalankan Notebook:**
-Buka folder `notebooks/` menggunakan Jupyter Notebook atau VS Code, lalu eksekusi file secara berurutan mulai dari `01` hingga `05`.
+### **1. Siapkan Struktur Folder di Google Drive:**
+Buat folder utama di Google Drive Anda dengan nama `supervised_implementasion` dan buat sub-folder berikut agar sinkron dengan *path* di dalam kode notebook:
+```text
+MyDrive/
+└── supervised_implementasion/
+    ├── dataset/
+    │   ├── mentah/          (Masukkan ecoli.csv, glass.csv, thyroid.csv di sini)
+    │   ├── processing/
+    │   └── engineering/
+    ├── model/
+    ├── python code/         (Upload kelima notebook .ipynb di sini)
+    └── report/
