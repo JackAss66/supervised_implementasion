@@ -1,0 +1,10 @@
+Dataset,Model,Accuracy,Precision_Macro,Recall_Macro,F1_Score_Macro
+Ecoli,Naive_Bayes,0.8235,0.8603,0.7991,0.7841
+Ecoli,KNN,0.8382,0.8463,0.8586,0.8376
+Ecoli,Decision_Tree,0.75,0.7501,0.5971,0.6451
+Glass,Naive_Bayes,0.5116,0.5556,0.7008,0.5553
+Glass,KNN,0.7674,0.7071,0.7524,0.7227
+Glass,Decision_Tree,0.7209,0.7923,0.7595,0.7671
+Thyroid,Naive_Bayes,0.1711,0.4138,0.6632,0.207
+Thyroid,KNN,0.8794,0.6527,0.7967,0.6947
+Thyroid,Decision_Tree,0.9972,0.9829,0.999,0.9907
